@@ -6,17 +6,31 @@ describe('PostsService', () => {
     text: 'Mocked post',
   };
 
-  beforeEach(async () => {
+  beforeEach(() => {
     postsService = new PostsService();
-
-    postsService.create({ text: 'Some pre-existing post' });
   });
 
   it('should add a new post', () => {
-    // реализуйте тест-кейс
+    const newPost = postsService.create(post);
+
+    expect(newPost).toHaveProperty('id');
+    expect(newPost).toHaveProperty('date');
+    expect(newPost.text).toBe('Mocked post');
+
+    const allPosts = postsService['posts'];
+    expect(allPosts).toHaveLength(1);
+    expect(allPosts).toContainEqual(newPost);
   });
 
-  it('should find a post', () => {
-    // реализуйте тест-кейс
+  it('should find an existing post', () => {
+    const existingPost = postsService.create(post);
+    const foundPost = postsService.find(existingPost.id);
+    
+    expect(foundPost).toEqual(existingPost);
+  });
+
+  it('should return undefined for a non-existent post', () => {
+    const nonExistentPost = postsService.find('999');
+    expect(nonExistentPost).toBeUndefined();
   });
 });
